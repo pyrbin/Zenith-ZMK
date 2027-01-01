@@ -48,7 +48,13 @@ remove the pairing on both sides. Each half needs its own battery to work withou
 switches, and a tray icon with the current mode. Start it by double-clicking; right-click the
 tray icon to turn the sound off or quit. If the file is missing, run `indicator/build.cmd`.
 
-It needs a game in borderless window mode, and firmware that has `GAME_FLAG`.
+It needs a game in borderless window mode, and firmware built with `zephyr-4.3/game-flag`.
+
+## Symbols over Remote Desktop
+
+If `@`, `$` or other combos still fail there: before connecting, open Show Options > Local
+Resources > Keyboard and choose "On this computer". Alt+Tab and Windows-key shortcuts then act on
+your own PC instead of the remote one.
 
 ## Change keys without flashing
 

@@ -142,7 +142,7 @@
     &kp ESC    &kp I      &kp Q      &kp W      &kp E      &kp R         EXIT(Y)    EXIT(U)    EXIT(I)    EXIT(O)    EXIT(P)    EXIT(LBKT)
     &kp X      &kp LSHFT  &kp A      &kp S      &kp D      &kp F         EXIT(H)    EXIT(J)    EXIT(K)    EXIT(L)    EXIT(SEMI) EXIT(SQT)
     &kp V      &kp LCTRL  &kp Z      &kp B      &kp C      &kp M         EXIT(N)    EXIT(M)    EXIT(COMMA) EXIT(DOT)  EXIT(LS(MINUS)) EXIT(LS(N2))
-                                     &kp LALT   &kp SPACE  GNUM_TAB      EXIT(RET)  EXIT(BSPC) &game_off
+                                     &kp LALT   &kp SPACE  GNUM_TAB      EXIT(RET)  EXIT(BSPC) &to DEF  
             >;
         };
 
@@ -195,7 +195,7 @@
         fn_layer {
             display-name = "Fn";
             bindings = <
-    &game_on   &kp F12    &kp F7     &kp F8     &kp F9     &kp PSCRN      &kp C_VOL_UP &kp C_PREV &kp C_PP   &kp C_NEXT ___        ___
+    &tog GAME  &kp F12    &kp F7     &kp F8     &kp F9     &kp PSCRN      &kp C_VOL_UP &kp C_PREV &kp C_PP   &kp C_NEXT ___        ___
     ___        &kp F11    &kp F4     &kp F5     &kp F6     ___            &kp C_VOL_DN &kp RGUI   &kp LALT   &kp RCTRL  &kp RSHFT  ___
     ___        &kp F10    &kp F1     &kp F2     &kp F3     &studio_unlock            &kp C_MUTE &bt_1      &bt_2      &bt_3      &out OUT_USB BT_FORGET
                                      ___        &kp SPACE  FN_TAB         &kp RET    &bs_del    ___
@@ -227,7 +227,7 @@
         game_num_layer {
             display-name = "GNum";
             bindings = <
-    &game_off  ___        &kp N1     &kp N2     &kp N3     &kp N4         ___        ___        ___        ___        ___        ___
+    &tog GAME  ___        &kp N1     &kp N2     &kp N3     &kp N4         ___        ___        ___        ___        ___        ___
     ___        ___        &kp N5     &kp N6     &kp N7     &kp N8         ___        ___        ___        ___        ___        ___
     ___        ___        &kp N9     &kp N0     ___        ___            ___        ___        ___        ___        ___        ___
                                      ___        ___        ___            ___        ___        ___

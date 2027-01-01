@@ -1,9 +1,7 @@
 // Shows when the Zenith keyboard switches between typing and game mode.
-// The keyboard holds an unused media key (GAME_FLAG in config/behaviors.dtsi) while game mode is on.
+// The keyboard holds an unused media key (zephyr-4.3/game-flag) while game mode is on.
 // This reads the media-key channel straight from the keyboard, because games such as Path of Exile
 // block normal key signals. It never sees ordinary typing, and never touches the game.
-// shortcut: changing between USB and Bluetooth during game mode clears the flag, so this shows
-// typing mode until the next switch.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -302,7 +300,7 @@ class ZenithMode : Window
     static SoundPlayer Chime(bool game)
     {
         const int Rate = 48000, Samples = Rate * 13 / 10;
-        double[] notes = game ? new[] { 220, 329.63, 440 } : new[] { 174.61, 261.63, 349.23 };
+        double[] notes = game ? new[] { 146.83, 220, 293.66 } : new[] { 130.81, 196, 261.63 };
         var wave = new double[Samples];
         double peak = 0;
         for (int i = 0; i < Samples; i++)
@@ -320,7 +318,7 @@ class ZenithMode : Window
         wav.Write(0x46464952); wav.Write(36 + Samples * 2); wav.Write(0x45564157);
         wav.Write(0x20746D66); wav.Write(16); wav.Write((short)1); wav.Write((short)1); wav.Write(Rate); wav.Write(Rate * 2); wav.Write((short)2); wav.Write((short)16);
         wav.Write(0x61746164); wav.Write(Samples * 2);
-        foreach (double value in wave) wav.Write((short)(value / peak * (game ? 0.13 : 0.09) * short.MaxValue));
+        foreach (double value in wave) wav.Write((short)(value / peak * (game ? 0.07 : 0.05) * short.MaxValue));
         stream.Position = 0;
         var player = new SoundPlayer(stream);
         player.Load();
