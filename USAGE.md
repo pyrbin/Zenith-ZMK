@@ -14,11 +14,11 @@ Files are in `firmware/`. Use another keyboard while doing this.
 
 `0_settings_reset.uf2` erases all pairings. Later keymap updates only need steps 5 and 6.
 
-To go back, flash your two backups the same way.
+To go back to your old firmware, flash your two backups the same way.
 
-**Zephyr 4.3 version:** `firmware/zephyr-4.3-experimental/` has the same keymap on Zephyr 4.3.2.
-Try the normal files first. Then flash both halves with the 4.3 files (never mix versions), and
-go back to the normal files if anything misbehaves. See `experimental/zephyr-4.3/README.md`.
+This is Zephyr 4.3. `firmware/zephyr-4.1-fallback/` has the same keymap on Zephyr 4.1, in case
+something misbehaves. Flash both halves, never mix versions. How the firmware is built:
+`zephyr-4.3/README.md`.
 
 ## Connect
 

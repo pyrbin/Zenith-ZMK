@@ -1,6 +1,23 @@
 name: Build ZMK firmware
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Not ZMK's shared workflow: that one cannot patch Zephyr. See zephyr-4.3/README.md.
+      - name: Build
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" out
+          run() { docker run --rm -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/w:/w" -v "$PWD/out:/out" zmkfirmware/zmk-build-arm:stable bash /repo/zephyr-4.3/build.sh "$@"; }
+          run setup
+          run
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zenith-firmware
+          path: out/*.uf2
+          if-no-files-found: error

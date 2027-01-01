@@ -47,7 +47,7 @@ boards/
     ├── totem_left.overlay         # Left half pin assignments
     └── totem_right.overlay        # Right half pin assignments
 
-build.yaml                         # CI build targets
+zephyr-4.3/                        # Build script and patches for Zephyr 4.3.2
 ```
 
 ## Build System
@@ -58,15 +58,11 @@ Push to repository triggers automatic build. Download firmware artifacts from Ac
 
 ### Local build (Docker)
 
-Run inside `zmkfirmware/zmk-build-arm:stable`, in a workspace holding a copy of `config/`:
+See `zephyr-4.3/README.md`. GitHub and local builds both run `zephyr-4.3/build.sh`.
 
-```bash
-west init -l config && west update && west zephyr-export
-west build -p -s zmk/app -d build/left -b xiao_ble//zmk -- -DZMK_CONFIG=$PWD/config -DSHIELD=totem_left
-```
-
-ZMK and module revisions in `config/west.yml` are copied from urob's zmk-config. Keep the
-ZMK revision equal to the one in `.github/workflows/build.yml`.
+The firmware runs on Zephyr 4.3.2, while ZMK supports 4.1, so the build patches both. ZMK and
+module revisions in `config/west.yml` are copied from urob's zmk-config; after changing any
+revision, run `build.sh setup` again and check that the patches still apply.
 
 ## Keymap Structure
 
