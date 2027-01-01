@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenith keyboard guide</title>
+<meta name="claude:search" content="Interactive model of a 42-key Zenith split keyboard. Pick a task such as connecting Bluetooth, switching to USB or turning on game mode, then click the highlighted keys to practise each step beside a pretend computer. Also shows every layer, two-key shortcuts and flashing steps. Grey and white with yellow keys; a keymap trainer or cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--mute:light-dark(#55554f,#b4b4ac);--desk:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#b9b9b3,#4a4a46);--case:light-dark(#161615,#0b0b0a);--cap:#f6f6f2;--side:#b5b5ae;--hit:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.desk{background:var(--desk)}
+h1{font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.05;margin:0 0 6px}
+h2{font-size:24px;font-weight:500;line-height:1.15;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}.mute{color:var(--mute)}
+button{font:500 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.k:focus-visible{outline:3px solid #2a6fff;outline-offset:2px}
+button.hl{background:var(--hit);color:#111;border-color:#111}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#say{font-size:clamp(20px,2.6vw,27px);font-weight:500;line-height:1.25;margin:18px 0 10px;min-height:2.5em;max-width:44ch}
+#bar{display:flex;gap:4px;margin:0 0 4px}#bar i{height:5px;flex:1;background:var(--line)}#bar i.on{background:var(--ink)}
+.kb{display:grid;grid-template-columns:1fr 1fr}.kb svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.case{fill:var(--case);stroke:var(--case);stroke-width:46;stroke-linejoin:round}
+.k{cursor:pointer}.k .s{fill:var(--side)}.k .c{fill:var(--cap)}
+.k text{fill:#111;text-anchor:middle;font-family:inherit;font-weight:500;pointer-events:none}.k .h{font-size:24px;fill:#55554f}
+.k.dim text{fill:#a2a29b}.k.hl .c{fill:var(--hit)}.k.hl .s{fill:#c9b500}.k.hl text{fill:#111}
+.k.dn .c{transform:translateY(6px)}.k.dn .s{fill:#111}.k.dn .c,.k.dn.hl .c{fill:#fff6a0}.k:hover .c{filter:brightness(.96)}
+.k .p{fill:none;stroke:#111;stroke-width:8;stroke-dasharray:400;stroke-dashoffset:400}.k.ch .p{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) linear}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pc{border:1px solid var(--ink);border-radius:6px;padding:16px;background:var(--bg)}
+.pc .dev button{flex:none}.pc .dev{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;min-height:61px}
+#typed{border-bottom:2px solid var(--ink);min-height:40px;font-size:22px;overflow-wrap:anywhere}
+#typed:after{content:"";border-right:2px solid;margin-left:2px}
+#log{min-height:3em;margin:10px 0 0}
+#combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#combos button{display:flex;justify-content:space-between;gap:8px}#combos b{font-weight:700}
+ol{margin:0;padding-left:1.3em}li{margin-bottom:8px;max-width:64ch}code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:560px){.kb,.two{grid-template-columns:1fr}.kb{max-width:420px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.k.ch .p{transition-timing-function:steps(4)}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="in">
+<h1>Zenith keyboard guide</h1>
+<p class="mute">Pick a task, then click the yellow keys. This is a practice model: it doesn't control your real keyboard, and it matches the new firmware, so <a href="#flash" style="color:inherit">flash that first</a>.</p>
+<div class="row" id="tasks"></div>
+<p id="say" aria-live="polite"></p>
+<div id="bar"></div>
+<div class="row" id="ctl"><button id="again">Start over</button><button id="letgo">Let go of all keys</button></div>
+</div></section>
+
+<section class="band desk"><div class="in">
+<div class="kb" id="kb"></div>
+<div class="row" id="layers" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div class="pc">
+<h3>Practice computer</h3>
+<p id="via"></p>
+<div class="dev"><span id="dev"></span><button id="rm">Remove</button></div>
+<div class="dev"><span id="found"></span><button id="add">Add device</button></div>
+<div id="typed" aria-label="Typed text"></div>
+<p id="log" aria-live="polite"></p>
+</div>
+<div>
+<h2>How the keys work</h2>
+<p>Big label: what a tap does. Small label: what holding it does.</p>
+<p>In this model, one click on Tab, Space, Enter, Num or a Shift key holds it down, and another click lets go. ESC, the forget key and the Ctrl thumb key need a real press and hold.</p>
+<p>Without cables, each half needs its own battery. Over USB, plug the cable into the left half; the right half talks to it wirelessly.</p>
+</div>
+</div></section>
+
+<section class="band desk"><div class="in">
+<h2>Press two keys together for symbols and shortcuts</h2>
+<p class="mute">Click one to see its keys on the model. Hold Shift as well for the second symbol.</p>
+<div id="combos"></div>
+</div></section>
+
+<section class="band" id="flash"><div class="in two">
+<div>
+<h2>Flash the new firmware</h2>
+<ol>
+<li>Use another keyboard. Plug in the left half and double-tap its reset button. A small USB drive appears.</li>
+<li>Copy <code>CURRENT.UF2</code> from that drive to your PC and name it after the half. That is your way back.</li>
+<li>Copy <code>0_settings_reset.uf2</code> to the drive.</li>
+<li>Do the same three steps with the right half.</li>
+<li>Left half: double-tap reset, copy <code>1_zenith_left.uf2</code>.</li>
+<li>Right half: double-tap reset, copy <code>2_zenith_right.uf2</code>.</li>
+<li>Press reset once on both halves at about the same time.</li>
+</ol>
+</div>
+<div>
+<h2>If something doesn't work</h2>
+<p><b>Paired, but nothing types.</b> Run the "Fix Bluetooth" task above.</p>
+<p><b>Only the left half types.</b> Flash the settings reset file to both halves, then the normal files again.</p>
+<p><b>Keys still go through the cable.</b> Press Tab + M. If that Bluetooth device isn't connected, the keyboard falls back to USB.</p>
+<p><b>Later keymap updates</b> only need the left and right files. The settings reset erases all Bluetooth pairings.</p>
+</div>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// x, y, rotation, centre x, centre y (from the vendor's layout file)
+const L=[[0,151,-10,159,201],[106,151,-10,159,201],[225,60,-4,278,110],[346,0],[452,49],[558,65]];
+const P=[...L,[897,65],[1003,49],[1109,0],[1229,60,4,1282,110],[1348,152,10,1401,202],[1454,152,10,1401,202],
+[18,250,-10,176,300],[124,250,-10,176,300],[232,160,-4,285,210],[346,100],[452,149],[558,165],[897,166],[1003,149],[1109,100],[1222,160,4,1275,210],[1331,250,10,1384,300],[1437,250,10,1384,300],
+[35,348,-10,194,398],[141,348,-10,194,398],[239,260,-4,292,310],[346,200],[452,249],[558,265],[897,266],[1003,249],[1109,200],[1215,260,4,1268,310],[1314,349,10,1367,399],[1420,349,10,1367,399],
+[422,371],[540,387,15,592,437],[648,432,30,701,482],[807,432,-30,860,482],[915,387,-15,968,437],[1032,371]];
+const left=i=>i<36?i%12<6:i<39;
+const sp=s=>s.trim().split(/\s+/).map(x=>x==='_'?null:x.replace(/~/g,' '));
+const MAP={
+base:sp('ESC Q W E R T Y U I O P Å Snip A S D F G H J K L Ö Ä Search Z X C V B N M , . ? " ⌫Word Space Tab Enter Bksp Num'),
+nav:sp('_ Alt+F4 _ ⇧Tab AltTab _ PgUp Find ↑ Repl _ _ Caps Shift Ctrl Alt Win _ PgDn ← ↓ → _ _ _ _ AltGr _ _ _ Ins All Ctrl+D Esc _ _ _ Space Tab Enter Bksp Stop'),
+num:sp('_ _ 7 8 9 _ _ _ _ _ _ _ _ 0 4 5 6 _ _ _ _ _ _ _ _ _ 1 2 3 _ _ _ , . ? " _ Space Tab Enter Bksp _'),
+fn:sp('_ F12 F7 F8 F9 PrtSc Vol+ Prev Play Next _ _ _ F11 F4 F5 F6 _ Vol− Win Alt Ctrl Shift _ _ F10 F1 F2 F3 _ Mute BT~1 BT~2 BT~3 USB Forget _ Space Tab Enter Bksp _'),
+win:sp('_ Ws~1 Ws~2 Ws~3 Ws~4 Float _ _ _ _ _ _ _ Ws~5 Ws~6 Ws~7 Ws~8 Mono ← ↓ ↑ → _ _ _ _ Flip _ _ _ _ _ _ _ _ _ Move _ _ Enter _ _'),
+game:sp('ESC I Q W E R Y U I O P Å X Shift A S D F H J K L Ö Ä V Ctrl Z B C M N M , . - Shift Alt Space Tab Enter Bksp _'),
+gnum:sp('_ _ 1 2 3 4 _ _ _ _ _ _ _ _ 5 6 7 8 _ _ _ _ _ _ _ _ 9 0 _ _ _ _ _ _ _ _ _ _ Tab _ _ _')};
+const HOLD={base:{0:'Game',13:'Shift',14:'Ctrl',15:'Alt',16:'Win',19:'Win',20:'Alt',21:'Ctrl',22:'Shift',36:'Ctrl',37:'Nav',38:'Fn',39:'Windows',41:'Num'},game:{0:'Exit',38:'1–0'},fn:{35:'1 sec'},nav:{19:'Home',21:'End'}};
+const NAMES=[['base','Typing',null],['nav','Navigation',37],['num','Numbers',41],['fn','F-keys and connections',38],['win','Windows',39],['game','Game',null],['gnum','Game numbers',38]];
+const WORDS={Float:'Floats or un-floats the window',Mono:'Monocle: one window fills the screen',Flip:'Flips the layout sideways'};
+let S,task,step,wait=0;
+const fresh=()=>({held:new Set(),game:false,pref:'usb',slot:0,paired:[false,false,false],entry:'old',stuck:false,find:false,typed:'',log:'',show:[]});
+const layer=()=>{const h=S.held;if(S.game)return h.has(38)?'gnum':'game';return h.has(37)?'nav':h.has(38)?'fn':h.has(39)?'win':h.has(41)?'num':'base'};
+const ble=()=>S.pref==='ble'&&S.paired[S.slot];
+const K=(...i)=>e=>e.t==='key'&&i.includes(e.i), H=i=>e=>e.t==='hold'&&e.i===i, C=a=>e=>e.t==='pc'&&e.a===a;
+const letter=e=>e.t==='key'&&e.typed;
+const abc=[2,3,4,5,14,15,16,17];
+const toSlot1=[{say:'Hold Tab with your left thumb.',hl:[38],ok:H(38)},{say:'Press M for Bluetooth device 1. The keyboard is now ready to pair.',hl:[31],ok:e=>K(31)(e)&&S.pref==='ble',rel:1}];
+const pair=[{say:'On the computer below, choose Add device.',pc:'add',ok:C('add')},{say:'Zenith shows up. Choose Connect.',pc:'add',ok:C('pair')},{say:'Type a letter to check. It should arrive over Bluetooth.',hl:abc,ok:letter}];
+const TASKS={
+bluetooth:{n:'Connect Bluetooth',s:[{say:'First remove the old Zenith from the computer below. In Windows it is under Settings, Bluetooth & devices.',pc:'rm',ok:C('rm')},...toSlot1,...pair],
+ end:'Bluetooth works. Windows remembers it, so next time Tab + M is all you need.'},
+usb:{n:'Switch to USB',init:()=>{S.entry='ok';S.paired[0]=true;S.pref='ble'},s:[{say:'Plug the cable into the left half, then hold Tab.',hl:[38],ok:H(38)},{say:'Press ? for the USB cable.',hl:[34],ok:K(34),rel:1},{say:'Type a letter to check.',hl:abc,ok:letter}],
+ end:'You are on USB. Tab + M takes you back to Bluetooth.'},
+fix:{n:'Fix Bluetooth',init:()=>{S.entry='ok';S.paired[0]=true;S.pref='ble';S.stuck=true},s:[{say:'It says connected, but nothing types. Remove Zenith from the computer first.',pc:'rm',ok:C('rm')},{say:'Hold Tab.',hl:[38],ok:H(38)},{say:'Press M, so you are on Bluetooth device 1.',hl:[31],ok:K(31)},{say:'Keep Tab held. Press and hold the " key for a full second, until the line fills.',hl:[35],ok:e=>e.t==='long'&&e.i===35,rel:1},...pair],
+ end:'Both sides have forgotten the broken pairing and made a new one.'},
+devices:{n:'Swap devices',init:()=>{S.entry='ok';S.paired=[true,true,false];S.pref='ble'},s:[{say:'Say your PC is device 1 and your laptop is device 2. Hold Tab.',hl:[38],ok:H(38)},{say:'Press , to type on device 2.',hl:[32],ok:K(32)},{say:'Press M to come back to device 1.',hl:[31],ok:K(31),rel:1}],
+ end:'Each device keeps its own key: M, comma and full stop.'},
+capitals:{n:'Type a capital',s:[{say:'Hold A. Held down, it works as Shift.',hl:[13],ok:H(13)},{say:'Tap S with the same hand.',hl:[14],ok:e=>K(14)(e)&&e.typed,rel:1}],
+ end:'That gives a capital S. For a capital A, hold Ö instead.'},
+game:{n:'Game mode',s:[{say:'Press and hold ESC until the line fills.',hl:[0],ok:e=>e.t==='long'&&e.i===0},{say:'Game mode is on: WASD sits one key to the right. Hold Tab for numbers.',hl:[38],ok:H(38)},{say:'Press the key that was Q to send 1.',hl:[2],ok:K(2),rel:1},{say:'Hold ESC again to leave.',hl:[0],ok:e=>e.t==='long'&&e.i===0}],
+ end:'You are back to normal typing. One finger, no right hand needed.'},
+ctrl:{n:'Ctrl and delete',init:()=>{S.typed='hello wrold'},s:[{say:'Tap the outer left thumb key to delete the last word.',hl:[36],ok:K(36)},{say:'Now press and hold the same key until the line fills. Held down, it is Ctrl.',hl:[36],ok:e=>e.t==='long'&&e.i===36},{say:'Press T with the same hand. That sends Ctrl + T, a new browser tab.',hl:[5],ok:K(5),rel:1}],
+ end:'Ctrl works with every key on both hands, so your right hand can stay on the mouse.'},
+windows:{n:'Move windows',s:[{say:'Hold Enter with your right thumb.',hl:[39],ok:H(39)},{say:'Press L to focus the window to the right.',hl:[21],ok:K(21)},{say:'Press W to go to workspace 2.',hl:[2],ok:K(2)},{say:'Also hold the outer left thumb key. Now keys move the window.',hl:[36],ok:H(36)},{say:'Press E to send the window to workspace 3.',hl:[3],ok:K(3),rel:1}],
+ end:'Same keys both times: alone they go there, with the thumb key they take the window along.'}};
+const COMBO=[['ESC',2,4],['Undo',14,15],['Redo',15,16],['Save',14,16],['Copy, twice: cut',26,27],['Paste',27,28],['( <',19,20],[') >',20,21],['[ {',31,32],['] }',32,33],['@',2,14],['#',3,15],['$',4,16],['%',5,17],['`',14,26],['\\',15,27],['=',16,28],['~',17,29],['^',6,18],['+',7,19],['*',8,20],['&',9,21],['_',18,30],['-',19,31],['/',20,32],['|',21,33],['Caps word',29,30],['Commands',7,8]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// draw once
+const rot=p=>p[2]?` transform="rotate(${p[2]} ${p[3]} ${p[4]})"`:'';
+const half=(l,vb,name)=>{const ix=P.map((_,i)=>i).filter(i=>left(i)===l);
+return `<svg viewBox="${vb}" role="group" aria-label="${name}">`+ix.map(i=>`<rect class="case" x="${P[i][0]}" y="${P[i][1]}" width="105" height="100"${rot(P[i])}/>`).join('')+
+ix.map(i=>{const[x,y]=P[i];return `<g${rot(P[i])}><g class="k" id="k${i}" data-i="${i}" role="button" tabindex="0"><rect class="s" x="${x+4}" y="${y+4}" width="97" height="93" rx="12"/><g class="c"><rect x="${x+4}" y="${y+3}" width="97" height="83" rx="12"/></g><rect class="p" x="${x+9}" y="${y+8}" width="87" height="73" rx="9"/><text class="m" x="${x+52}"></text><text class="h" x="${x+52}" y="${y+76}"></text></g></g>`}).join('')+'</svg>'};
+$('kb').innerHTML=half(true,'-50 -40 850 640','Left half')+half(false,'760 -40 850 640','Right half');
+$('tasks').innerHTML=Object.entries(TASKS).map(([k,t])=>`<button data-t="${k}">${t.n}</button>`).join('');
+$('layers').innerHTML=NAMES.map(n=>`<button data-l="${n[0]}">${n[1]}</button>`).join('');
+$('combos').innerHTML=COMBO.map((c,i)=>`<button data-c="${i}"><b>${esc(c[0])}</b><span class="mute">${MAP.base[c[1]]} + ${MAP.base[c[2]]}</span></button>`).join('');
+
+const draw=()=>{
+ const l=layer(),st=task&&TASKS[task].s[step],hl=S.show.length?S.show:st&&st.hl||[];
+ P.forEach((p,i)=>{const g=$('k'+i),own=MAP[l][i],under=l==='gnum'?MAP.game[i]:MAP.base[i],t=own??under??'',h=(HOLD[l]||{})[i]||'';
+  const m=g.querySelector('.m'),n=t.length;m.textContent=t;m.style.fontSize=(n<3?42:n<5?32:n<6?28:25)+'px';m.setAttribute('y',p[1]+(h?47:57));const hh=g.querySelector('.h');hh.textContent=h;hh.style.fontSize=(h.length>5?20:24)+'px';
+  g.classList.toggle('dim',own==null);g.classList.toggle('hl',hl.includes(i));g.classList.toggle('dn',S.held.has(i));
+  g.setAttribute('aria-label',(t||'Unused')+(h?', hold for '+h:''));g.setAttribute('aria-pressed',S.held.has(i))});
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===task));
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const T=TASKS[task];$('say').textContent=st?st.say:T.end;
+ $('bar').innerHTML=T.s.map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('');
+ $('via').textContent=ble()?'Keys arrive over Bluetooth, device '+(S.slot+1)+'.':S.pref==='ble'?'Bluetooth device '+(S.slot+1)+' is not connected yet, so keys still use USB.':'Keys arrive over the USB cable.';
+ $('dev').textContent=S.entry==='old'?'Zenith: old pairing, not connected':S.entry==='ok'?'Zenith: '+(S.paired[0]?'connected':'not connected'):'No keyboard paired';
+ $('rm').disabled=!S.entry;$('rm').style.opacity=S.entry?1:.4;
+ const see=S.find&&!S.entry&&!S.paired[S.slot];$('found').textContent=see?'Found: Zenith':S.find?'Nothing new found':'Look for new devices';$('add').textContent=see?'Connect':'Add device';
+ $('rm').classList.toggle('hl',!!st&&st.pc==='rm');$('add').classList.toggle('hl',!!st&&st.pc==='add');
+ $('typed').textContent=S.typed;$('log').textContent=S.log};
+const fire=e=>{const st=TASKS[task].s[step];if(st&&st.ok(e)){step++;if(st.rel){clearTimeout(wait);wait=setTimeout(()=>{S.held.clear();draw()},500)}}draw()};
+const start=k=>{clearTimeout(wait);task=k;step=0;S=fresh();TASKS[k].init?.();draw()};
+
+const tap=i=>{S.show=[];const l=layer();
+ if(S.held.has(i)){S.held.delete(i);S.log='Let go.';return draw()}
+ const isHold=l==='base'?[13,22,37,38,39,41].includes(i):l==='game'?i===38:l==='win'?i===36:false;
+ if(isHold){clearTimeout(wait);S.held.add(i);S.log='Holding '+MAP[l][i]+'.';return fire({t:'hold',i})}
+ let typed=false;const label=MAP[l][i]??(l==='gnum'?MAP.game[i]:MAP.base[i])??'';
+ if(l==='fn'&&i>30&&i<34){S.pref='ble';S.slot=i-31;S.log='Switched to Bluetooth device '+(S.slot+1)+(S.paired[S.slot]?'.':'. It is empty, so the keyboard is waiting to pair.')}
+ else if(l==='fn'&&i===34){S.pref='usb';S.log='Switched to the USB cable.'}
+ else if(l==='fn'&&i===35)S.log='A tap does nothing, on purpose. Hold it for a full second.';
+ else if(l==='win'&&MAP.win[i]&&i!==39){const mv=S.held.has(36);S.log=label.startsWith('Ws')?(mv?'Window sent to workspace ':'Now on workspace ')+label.slice(3)+'.':WORDS[label]?WORDS[label]+'.':(mv?'Window moves ':'Focus moves ')+{'←':'left','→':'right','↑':'up','↓':'down'}[label]+'.'}
+ else if(S.stuck&&ble())S.log='Sent '+label+', but the computer ignores it.';
+ else{const up=S.held.has(13)||S.held.has(22),ctrl=S.held.has(36);
+  if(ctrl);else if(i===36&&l!=='game'&&l!=='gnum')S.typed=S.typed.replace(/\S+\s*$/,'');else if(label==='Space')S.typed+=' ';else if(label==='Bksp')S.typed=S.typed.slice(0,-1);
+  else if(label.length===1&&!'←→↑↓'.includes(label)){const c=up?({',':';','.':':','?':'!','"':"'"}[label]||label):/[A-ZÅÄÖ]/.test(label)?label.toLowerCase():label;S.typed=(S.typed+c).slice(-40);typed=true}
+  S.log=label?'Sent '+(ctrl?'Ctrl + ':'')+(i===36?'Ctrl + Backspace':'')+(up&&typed?'Shift + ':'')+(i===36?'':label)+(ble()?' over Bluetooth.':' over USB.'):'This key does nothing here.'}
+ fire({t:'key',i,typed})};
+const longFor=i=>{const l=layer();return i===0&&(l==='base'||l==='game')?600:i===36&&l==='base'&&!S.held.has(36)?400:i===35&&l==='fn'?1000:0};
+const long=i=>{S.show=[];if(i===0){S.game=!S.game;S.held.clear();S.log=S.game?'Game mode on.':'Game mode off.'}else if(i===36){S.held.add(36);S.log='Holding Ctrl.'}else{S.paired[S.slot]=false;S.stuck=false;S.log='Forgot Bluetooth device '+(S.slot+1)+'. Ready to pair again.'}fire({t:'long',i})};
+let cur=null;
+const down=i=>{if(cur)return;const ms=longFor(i),g=$('k'+i);cur={i,done:false};if(ms){g.style.setProperty('--t',ms+'ms');g.classList.add('ch');const c=cur;c.tm=setTimeout(()=>{c.done=true;g.classList.remove('ch');long(i)},ms)}};
+const up=ok=>{if(!cur)return;const c=cur;cur=null;clearTimeout(c.tm);$('k'+c.i).classList.remove('ch');if(ok&&!c.done)tap(c.i)};
+$('kb').addEventListener('pointerdown',e=>{const g=e.target.closest('.k');if(g&&e.button===0)down(+g.dataset.i)});
+addEventListener('pointerup',e=>up(!!e.target.closest?.('.k')));addEventListener('pointercancel',()=>up(false));
+$('kb').addEventListener('contextmenu',e=>e.preventDefault());
+$('kb').addEventListener('keydown',e=>{const g=e.target.closest('.k');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)down(+g.dataset.i)}});
+$('kb').addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')up(true)});
+$('tasks').onclick=e=>{const k=e.target.dataset.t;if(k){if(location.hash==='#'+k)start(k);else location.hash=k}};
+$('layers').onclick=e=>{const n=NAMES.find(n=>n[0]===e.target.dataset.l);if(!n)return;clearTimeout(wait);S.held.clear();S.show=[];S.game=n[0]==='game'||n[0]==='gnum';if(n[2]!=null)S.held.add(n[2]);S.log='Showing: '+n[1]+'.';draw()};
+$('combos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=COMBO[b.dataset.c];clearTimeout(wait);S.held.clear();S.game=false;S.show=[c[1],c[2]];draw();$('kb').scrollIntoView({block:'center'})};
+$('again').onclick=()=>start(task);$('letgo').onclick=()=>{S.held.clear();S.show=[];S.log='Let go of all keys.';draw()};
+$('rm').onclick=()=>{S.entry=null;S.find=false;S.log='Removed from the computer.';fire({t:'pc',a:'rm'})};
+$('add').onclick=()=>{if(S.find&&!S.entry&&!S.paired[S.slot]){S.entry='ok';S.paired[S.slot]=true;S.find=false;S.log='Zenith is connected.';fire({t:'pc',a:'pair'})}else{S.find=true;S.log=S.entry?'Remove the old Zenith first.':'Looking for devices.';fire({t:'pc',a:S.entry?'no':'add'})}};
+const route=()=>{const h=location.hash.slice(1);if(TASKS[h])start(h);else if(!task)start('bluetooth')};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

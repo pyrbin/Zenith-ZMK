@@ -23,7 +23,7 @@ This configuration includes advanced features ported from urob's zmk-config:
 |---------|-------------|
 | **Timeless Homerow Mods** | GACS mods on home row with no misfires or delays |
 | **Smart Num Layer** | Auto-toggle num_word that deactivates after numbers |
-| **Magic Shift** | Repeat after alpha, sticky-shift otherwise, caps-word on double-tap |
+| **Left thumb Ctrl** | Hold for Ctrl, tap to delete a word (`ctrl_delw`) |
 | **Symbol Combos** | Fast symbol access via key combinations |
 | **Leader Key** | Multi-key sequences for system commands |
 | **Mod-Morphs** | Context-aware punctuation (comma→semicolon, dot→colon) |
@@ -47,49 +47,39 @@ boards/
     ├── totem_left.overlay         # Left half pin assignments
     └── totem_right.overlay        # Right half pin assignments
 
-Justfile                           # Local build commands
 build.yaml                         # CI build targets
 ```
 
 ## Build System
 
-### Local Build (using Just)
-
-```bash
-# First time setup
-just init
-
-# Build all firmware
-just build
-
-# Build individual targets
-just left      # Left half only
-just right     # Right half only
-just reset     # Settings reset firmware
-
-# Clean build artifacts
-just clean
-```
-
 ### GitHub Actions Build
 
 Push to repository triggers automatic build. Download firmware artifacts from Actions tab.
 
-### Manual West Commands
+### Local build (Docker)
+
+Run inside `zmkfirmware/zmk-build-arm:stable`, in a workspace holding a copy of `config/`:
 
 ```bash
-west build -b seeeduino_xiao_ble -s zmk/app -- -DZMK_CONFIG=config -DSHIELD=totem_left
-west build -b seeeduino_xiao_ble -s zmk/app -- -DZMK_CONFIG=config -DSHIELD=totem_right
+west init -l config && west update && west zephyr-export
+west build -p -s zmk/app -d build/left -b xiao_ble//zmk -- -DZMK_CONFIG=$PWD/config -DSHIELD=totem_left
 ```
+
+ZMK and module revisions in `config/west.yml` are copied from urob's zmk-config. Keep the
+ZMK revision equal to the one in `.github/workflows/build.yml`.
 
 ## Keymap Structure
 
 **Layers:**
 - `DEF (0)`: Base QWERTY with homerow mods
 - `NAV (1)`: Navigation, arrows, editing
-- `GAMING (2)`: Gaming mode (no homerow mods)
-- `NUM (3)`: Numbers and function keys
-- `SYS (4)`: System layer (BT, reset) - activated by NAV+NUM
+- `GAME (2)`: Gaming, no homerow mods (hold ESC to toggle)
+- `NUM (3)`: Numbers
+- `FN (4)`: F-keys, media, Bluetooth/USB selection (hold Tab)
+- `WIN (5)`: komorebi window management (hold Enter)
+- `GNUM (6)`: Numbers while gaming (hold Tab in GAME)
+
+See `USAGE.md` for flashing, pairing and key usage.
 
 **Key Position Labels** (defined in `key-labels-42.h`):
 ```
@@ -107,7 +97,7 @@ The `west.yml` includes these modules from urob's GitHub:
 - `zmk-helpers` - Macro helpers for behaviors
 - `zmk-auto-layer` - Smart layer behaviors (num_word)
 - `zmk-tri-state` - Three-state behaviors (swapper)
-- `zmk-adaptive-key` - Context-aware keys (magic shift)
+- `zmk-adaptive-key` - Context-aware keys (not used right now)
 - `zmk-leader-key` - Leader key sequences
 - `zmk-unicode` - Unicode input support
 
@@ -118,7 +108,10 @@ These files define hardware configuration and must not be changed:
 - `boards/shields/totem/totem_left.overlay` - Left half column pins
 - `boards/shields/totem/totem_right.overlay` - Right half column pins
 - `boards/shields/totem/Kconfig.*` - Split keyboard settings
-- `boards/arm/seeeduino_xiao_ble/*` - Board definition
+- `boards/arm/seeeduino_xiao_ble/*` - Old vendor board definition, unused since Zephyr 4.1
+
+Pins D17-D19 come from `boards/shields/totem/boards/xiao_ble_nrf52840_zmk.overlay`.
+Do not merge the vendor's `zenith_rev2` / `new_zenith` branches: they move a column to another pin.
 
 ## Firmware Flashing
 

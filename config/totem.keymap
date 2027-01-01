@@ -5,7 +5,7 @@
  * Features:
  * - Timeless homerow mods (GACS on home row)
  * - Smart num layer (num_word auto-toggle)
- * - Magic shift (repeat/sticky/capsword)
+ * - Left thumb Ctrl (tap: delete word)
  * - Symbol combos (no dedicated symbol layer needed)
  * - Leader key sequences
  * - Gaming layer (WASD, no homerow mods)
@@ -36,6 +36,8 @@
 #define GAME 2
 #define NUM 3
 #define FN 4
+#define WIN 5
+#define GNUM 6
 
 /* Convenience aliases */
 #define XXX &none
@@ -53,6 +55,8 @@
         /*
          * Base Layer (DEF) - QWERTY with Homerow Mods
          *
+         * Hold ESC = game layer on/off. Hold Enter = window layer.
+         *
          * ╭──────┬──────┬──────┬──────┬──────┬──────╮   ╭──────┬──────┬──────┬──────┬──────┬──────╮
          * │ ESC  │  Q   │  W   │  E   │  R   │  T   │   │  Y   │  U   │  I   │  O   │  P   │  Å   │
          * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
@@ -61,21 +65,21 @@
          * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
          * │SEARCH│  Z   │  X   │  C   │  V   │  B   │   │  N   │  M   │  ,;  │  .:  │  ?!  │  "'  │
          * ╰──────┴──────┴──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┴──────┴─────╯
-         *                      │MAGIC │ SPC  │ TAB  │   │ ENTR │ BSPC │ NUM  │
-         *                      │SHIFT │ NAV  │  FN  │   │      │ DEL  │      │
+         *                      │DELWRD│ SPC  │ TAB  │   │ ENTR │ BSPC │ NUM  │
+         *                      │ CTRL │ NAV  │  FN  │   │ WIN  │ DEL  │      │
          *                      ╰──────┴──────┴──────╯   ╰──────┴──────┴──────╯
          */
         base_layer {
             display-name = "Base";
             bindings = <
 // ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
-    &kp ESC    &kp Q      &kp W      &kp E      &kp R      &kp T          &kp Y      &kp U      &kp I      &kp O      &kp P      &kp LBKT
+    ESC_GAME   &kp Q      &kp W      &kp E      &kp R      &kp T          &kp Y      &kp U      &kp I      &kp O      &kp P      &kp LBKT
 // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-    &kp LG(LS(S)) &hml LSHFT A &hml LCTRL S &hml LALT D &hml LGUI F &kp G   &kp H      &hmr RGUI J &hmr LALT K &hmr RCTRL L &hmr RSHFT SEMI &kp SQT
+    &kp LG(LS(S)) &hms LSHFT A &hml LCTRL S &hml LALT D &hml LGUI F &kp G   &kp H      &hmr RGUI J &hmr LALT K &hmr RCTRL L &hms RSHFT SEMI &kp SQT
 // ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
     &kp LG(S)  &kp Z      &kp X      &kp C      &kp V      &kp B          &kp N      &kp M      &comma_morph &dot_morph &qexcl    &dblquote_singlequote
 // ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
-                                     MAGIC_SHIFT NAV_SPC    FN_TAB         &kp RET    &bs_del    SMART_NUM
+                                     CTRL_DELW  NAV_SPC    FN_TAB         WIN_RET    &bs_del    SMART_NUM
 //                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
         };
@@ -118,32 +122,17 @@
         /*
          * Game Layer (GAME)
          *
-         * Standard QWERTY without homerow mods for gaming.
-         * Right side entirely exits game mode on any keypress.
-         * Toggle layer with combo: both outer top keys (LT5 + RT5)
-         *
-         * ╭──────┬──────┬──────┬──────┬──────┬──────╮   ╭──────┬──────┬──────┬──────┬──────┬──────╮
-         * │ ESC  │  I   │  Q   │  W   │  E   │  R   │   │-GAME │-GAME │-GAME │-GAME │-GAME │-GAME │
-         * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
-         * │  X   │ SHFT │  A   │  S   │  D   │  F   │   │-GAME │-GAME │-GAME │-GAME │-GAME │-GAME │
-         * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
-         * │  V   │ CTRL │  Z   │  B   │  C   │  M   │   │-GAME │-GAME │-GAME │-GAME │-GAME │-GAME │
-         * ╰──────┴──────┴──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┴──────┴──────╯
-         *                      │ ALT  │ SPC  │ TAB  │   │ ENTR │ BSPC │ GUI  │
-         *                      ╰──────┴──────┴──────╯   ╰──────┴──────┴──────╯
+         * Hold ESC (~0.35 s) to switch on, hold ESC again to switch off.
+         * Left hand is QWERTY moved one key right, without homerow mods.
+         * Hold TAB for numbers (see GNUM). Right hand is plain letters.
          */
         game_layer {
             display-name = "Game";
             bindings = <
-// ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
-    &kp ESC    &kp I      &kp Q      &kp W      &kp E      &kp R          &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME
-// ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-    &kp X      &kp LSHFT  &kp A      &kp S      &kp D      &kp F          &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME
-// ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-    &kp V      &kp LCTRL  &kp Z      &kp B      &kp C      &kp M          &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME  &tog GAME
-// ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
-                                     &kp LALT   &kp SPACE  &kp TAB        &tog GAME  &tog GAME  &tog GAME
-//                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
+    ESC_GAME   &kp I      &kp Q      &kp W      &kp E      &kp R          &kp Y      &kp U      &kp I      &kp O      &kp P      &kp LBKT
+    &kp X      &kp LSHFT  &kp A      &kp S      &kp D      &kp F          &kp H      &kp J      &kp K      &kp L      &kp SEMI   &kp SQT
+    &kp V      &kp LCTRL  &kp Z      &kp B      &kp C      &kp M          &kp N      &kp M      &kp COMMA  &kp DOT    &kp SLASH  &kp RSHFT
+                                     &kp LALT   &kp SPACE  GNUM_TAB       &kp RET    &kp BSPC   XXX
             >;
         };
 
@@ -183,35 +172,53 @@
         };
 
         /*
-         * Function Layer (FN)
+         * Function Layer (FN) - hold TAB
          *
-         * Left: F1-F12 keys + Bluetooth controls (left side is central/host)
-         * Right: Multimedia controls (volume, media)
-         * Thumbs: Same as NUM layer
+         * Left: F1-F12. Right: media, and connection keys on the bottom row:
          *
-         * ╭──────┬──────┬──────┬──────┬──────┬──────╮   ╭──────┬──────┬──────┬──────┬──────┬──────╮
-         * │  BT0 │  F12 │  F7  │ F8   │ F9   │PSCRN │   │ VOL+ │ PREV │ PLAY │ NEXT │      │      │
-         * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
-         * │ BTCLR│  F11 │  F4  │  F5  │  F6  │      │   │ VOL- │ GUI  │ ALT  │ CTRL │ SHFT │      │
-         * ├──────┼──────┼──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┼──────┼──────┤
-         * │OUTTOG│  F10 │  F1  │  F2  │  F3  │      │   │ MUTE │      │      │      │      │      │
-         * ╰──────┴──────┴──────┼──────┼──────┼──────┤   ├──────┼──────┼──────┼──────┴──────┴──────╯
-         *                      │      │ SPC  │ TAB  │   │ ENTR │ BSPC │      │
-         *                      │      │      │  FN  │   │      │ DEL  │      │
-         *                      ╰──────┴──────┴──────╯   ╰──────┴──────┴──────╯
+         *   M = Bluetooth device 1     . = Bluetooth device 3
+         *   , = Bluetooth device 2     ? = USB cable
+         *   " = hold 1 s to forget the current Bluetooth device
          */
         fn_layer {
             display-name = "Fn";
             bindings = <
-// ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────┬──────────╮
-    &bt BT_SEL 0 &kp F12  &kp F7     &kp F8     &kp F9     &kp PSCRN      &kp C_VOL_UP &kp C_PREV &kp C_PP  &kp C_NEXT ___        ___
-// ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-    &bt BT_CLR &kp F11    &kp F4     &kp F5     &kp F6     ___            &kp C_VOL_DN &kp RGUI   &kp LALT   &kp RCTRL  &kp RSHFT  ___
-// ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
-    &out OUT_TOG &kp F10  &kp F1     &kp F2     &kp F3     ___            &kp C_MUTE ___        ___        ___        ___        ___
-// ╰──────────┴──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────┴──────────╯
+    ___        &kp F12    &kp F7     &kp F8     &kp F9     &kp PSCRN      &kp C_VOL_UP &kp C_PREV &kp C_PP   &kp C_NEXT ___        ___
+    ___        &kp F11    &kp F4     &kp F5     &kp F6     ___            &kp C_VOL_DN &kp RGUI   &kp LALT   &kp RCTRL  &kp RSHFT  ___
+    ___        &kp F10    &kp F1     &kp F2     &kp F3     ___            &kp C_MUTE &bt_1      &bt_2      &bt_3      &out OUT_USB BT_FORGET
                                      ___        &kp SPACE  FN_TAB         &kp RET    &bs_del    ___
-//                                  ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
+            >;
+        };
+
+        /*
+         * Window Layer (WIN) - hold ENTER. Matches komorebi keys in whkdrc.
+         *
+         * Right: HJKL = focus window. Left: QWER / ASDF = workspace 1-8.
+         * Also hold the outer left thumb key to MOVE the window instead.
+         * T = float, G = monocle, X = flip layout.
+         */
+        win_layer {
+            display-name = "Win";
+            bindings = <
+    ___        &kp LA(N1) &kp LA(N2) &kp LA(N3) &kp LA(N4) &kp LA(T)      ___        ___        ___        ___        ___        ___
+    ___        &kp LA(N5) &kp LA(N6) &kp LA(N7) &kp LA(N8) &kp LA(LS(F))     &kp LA(H)  &kp LA(J)  &kp LA(K)  &kp LA(L)  ___        ___
+    ___        ___        &kp LA(X)  ___        ___        ___            ___        ___        ___        ___        ___        ___
+                                     &kp LSHFT  ___        ___            ___        ___        ___
+            >;
+        };
+
+        /*
+         * Game Number Layer (GNUM) - hold TAB while in the game layer
+         *
+         * QWER = 1-4, ASDF = 5-8, ZB = 9 0
+         */
+        game_num_layer {
+            display-name = "GNum";
+            bindings = <
+    ___        ___        &kp N1     &kp N2     &kp N3     &kp N4         ___        ___        ___        ___        ___        ___
+    ___        ___        &kp N5     &kp N6     &kp N7     &kp N8         ___        ___        ___        ___        ___        ___
+    ___        ___        &kp N9     &kp N0     ___        ___            ___        ___        ___        ___        ___        ___
+                                     ___        ___        ___            ___        ___        ___
             >;
         };
     };

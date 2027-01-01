@@ -2,7 +2,7 @@
  * Leader key sequences for Zenith-ZMK
  *
  * Leader key allows multi-key sequences for special actions.
- * Trigger: combo on R+S keys (see combos.dtsi)
+ * Trigger: combo on U+I keys (see combos.dtsi)
  *
  * Sequences:
  *   RESET  -> System reset
@@ -57,13 +57,11 @@ ZMK_LEADER_SEQUENCE(boot, &bootloader, B O O T)
  * Output switching (Bluetooth/USB)
  */
 
-#ifdef CONFIG_WIRELESS
 /* USB: Type U S B to switch to USB output */
 ZMK_LEADER_SEQUENCE(usb, &out OUT_USB, U S B)
 
 /* BLE: Type B L E to switch to Bluetooth output */
 ZMK_LEADER_SEQUENCE(ble, &out OUT_BLE, B L E)
-#endif
 
 /*
  * Unicode mode switching

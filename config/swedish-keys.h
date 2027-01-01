@@ -114,8 +114,8 @@
 /* ; (Semicolon) - Shift+Comma */
 #define SWE_SEMI &kp LS(COMMA)
 
-/* ' (Apostrophe/Single Quote) */
-#define SWE_SQT &kp SQT
+/* ' (Apostrophe) - key left of Enter. SQT would be the Ä key. */
+#define SWE_SQT &kp BSLH
 
 /* < (Less than) - NUBS key (key left of Z) */
 #define SWE_LT &kp NUBS
