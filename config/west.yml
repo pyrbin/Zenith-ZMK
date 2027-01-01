@@ -63,6 +63,7 @@ manifest:
           - cmsis_6
           - hal_nordic
           - mbedtls
+          - nanopb  # ZMK Studio
 
     # Imported by ZMK, pinned here
     - name: lvgl # via zmk (app/west.yml)

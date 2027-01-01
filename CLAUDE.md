@@ -69,7 +69,7 @@ revision, run `build.sh setup` again and check that the patches still apply.
 **Layers:**
 - `DEF (0)`: Base QWERTY with homerow mods
 - `NAV (1)`: Navigation, arrows, editing
-- `GAME (2)`: Gaming, no homerow mods (hold ESC to toggle)
+- `GAME (2)`: Gaming, no homerow mods (Tab + ESC to toggle, any right-half key leaves it)
 - `NUM (3)`: Numbers
 - `FN (4)`: F-keys, media, Bluetooth/USB selection (hold Tab)
 - `WIN (5)`: komorebi window management (hold Enter)

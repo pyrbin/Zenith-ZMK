@@ -1,0 +1,51 @@
+/*
+ * Where the 42 keys sit, for ZMK Studio's picture of the keyboard. In keymap order.
+ * totem_layouts.dtsi describes the 38-key TOTEM, so Studio would draw the wrong keys.
+ */
+
+&geist_totem_layout {
+    keys  //                     w   h      x      y     rot     rx     ry
+        = <&key_physical_attrs 105 100      0    151(-1000)    159    201>
+        , <&key_physical_attrs 105 100    106    151(-1000)    159    201>
+        , <&key_physical_attrs 105 100    225     60 (-400)    278    110>
+        , <&key_physical_attrs 105 100    346      0      0      0      0>
+        , <&key_physical_attrs 105 100    452     49      0      0      0>
+        , <&key_physical_attrs 105 100    558     65      0      0      0>
+        , <&key_physical_attrs 105 100    897     65      0      0      0>
+        , <&key_physical_attrs 105 100   1003     49      0      0      0>
+        , <&key_physical_attrs 105 100   1109      0      0      0      0>
+        , <&key_physical_attrs 105 100   1229     60    400   1282    110>
+        , <&key_physical_attrs 105 100   1348    152   1000   1401    202>
+        , <&key_physical_attrs 105 100   1454    152   1000   1401    202>
+        , <&key_physical_attrs 105 100     18    250(-1000)    176    300>
+        , <&key_physical_attrs 105 100    124    250(-1000)    176    300>
+        , <&key_physical_attrs 105 100    232    160 (-400)    285    210>
+        , <&key_physical_attrs 105 100    346    100      0      0      0>
+        , <&key_physical_attrs 105 100    452    149      0      0      0>
+        , <&key_physical_attrs 105 100    558    165      0      0      0>
+        , <&key_physical_attrs 105 100    897    166      0      0      0>
+        , <&key_physical_attrs 105 100   1003    149      0      0      0>
+        , <&key_physical_attrs 105 100   1109    100      0      0      0>
+        , <&key_physical_attrs 105 100   1222    160    400   1275    210>
+        , <&key_physical_attrs 105 100   1331    250   1000   1384    300>
+        , <&key_physical_attrs 105 100   1437    250   1000   1384    300>
+        , <&key_physical_attrs 105 100     35    348(-1000)    194    398>
+        , <&key_physical_attrs 105 100    141    348(-1000)    194    398>
+        , <&key_physical_attrs 105 100    239    260 (-400)    292    310>
+        , <&key_physical_attrs 105 100    346    200      0      0      0>
+        , <&key_physical_attrs 105 100    452    249      0      0      0>
+        , <&key_physical_attrs 105 100    558    265      0      0      0>
+        , <&key_physical_attrs 105 100    897    266      0      0      0>
+        , <&key_physical_attrs 105 100   1003    249      0      0      0>
+        , <&key_physical_attrs 105 100   1109    200      0      0      0>
+        , <&key_physical_attrs 105 100   1215    260    400   1268    310>
+        , <&key_physical_attrs 105 100   1314    349   1000   1367    399>
+        , <&key_physical_attrs 105 100   1420    349   1000   1367    399>
+        , <&key_physical_attrs 105 100    422    371      0      0      0>
+        , <&key_physical_attrs 105 100    540    387   1500    592    437>
+        , <&key_physical_attrs 105 100    648    432   3000    701    482>
+        , <&key_physical_attrs 105 100    807    432(-3000)    860    482>
+        , <&key_physical_attrs 105 100    915    387(-1500)    968    437>
+        , <&key_physical_attrs 105 100   1032    371      0      0      0>
+        ;
+};

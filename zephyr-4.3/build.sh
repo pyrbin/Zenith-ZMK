@@ -33,7 +33,11 @@ for t in "$@"; do
     totem_right) name=2_zenith_right ;;
     *) echo "unknown target: $t"; exit 1 ;;
   esac
-  west build -p -s zmk/app -d build/$t -b xiao_ble//zmk -o=-j${JOBS:-4} -- -DZMK_CONFIG=/w/config -DSHIELD=$t \
-    -DCONFIG_USB_DEVICE_STACK_NEXT=n -DCONFIG_BT_RX_STACK_SIZE=2200 -DCONFIG_BT_CTLR_ASSERT_DEBUG=n
+  # ZMK Studio (change keys without flashing) runs on the left half, over USB only.
+  studio=(); [ $t != totem_left ] || studio=(-S studio-rpc-usb-uart)
+  west build -p -s zmk/app -d build/$t -b xiao_ble//zmk "${studio[@]}" -o=-j${JOBS:-4} -- -DZMK_CONFIG=/w/config -DSHIELD=$t \
+    -DCONFIG_USB_DEVICE_STACK_NEXT=n -DCONFIG_BT_RX_STACK_SIZE=2200 -DCONFIG_BT_CTLR_ASSERT_DEBUG=n \
+    -DZMK_EXTRA_MODULES=$here/crash-recorder -DCONFIG_THREAD_NAME=y \
+    ${studio:+-DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_TRANSPORT_BLE=n}
   cp build/$t/zephyr/zmk.uf2 /out/$name.uf2
 done

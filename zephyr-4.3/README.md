@@ -18,6 +18,10 @@ small port. ZMK does not support this combination: if something breaks, suspect 
 - Keeps ZMK on the old USB stack, keeps the 4.1 Bluetooth receive stack size, and turns off
   development-only Bluetooth asserts.
 
+`crash-recorder/`
+- Restarts a half that crashes, and saves where it crashed. Added because the left half went
+  silent on battery on 2027-01-01; the cause is not known yet.
+
 ## Build
 
 GitHub runs the same script on every push. To build here, from PowerShell with Docker running

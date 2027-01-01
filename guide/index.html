@@ -71,7 +71,7 @@ ol{margin:0;padding-left:1.3em}li{margin-bottom:8px;max-width:64ch}code{font-siz
 <div>
 <h2>How the keys work</h2>
 <p>Big label: what a tap does. Small label: what holding it does.</p>
-<p>In this model, one click on Tab, Space, Enter, Num or a Shift key holds it down, and another click lets go. ESC, the forget key and the Ctrl thumb key need a real press and hold.</p>
+<p>In this model, one click on Tab, Space, Enter, Num or a Shift key holds it down, and another click lets go. The forget key and the Ctrl thumb key need a real press and hold.</p>
 <p>Without cables, each half needs its own battery. Over USB, plug the cable into the left half; the right half talks to it wirelessly.</p>
 </div>
 </div></section>
@@ -119,11 +119,11 @@ const MAP={
 base:sp('ESC Q W E R T Y U I O P Å Snip A S D F G H J K L Ö Ä Search Z X C V B N M , . ? " ⌫Word Space Tab Enter Bksp Num'),
 nav:sp('_ Alt+F4 _ ⇧Tab AltTab _ PgUp Find ↑ Repl _ _ Caps Shift Ctrl Alt Win _ PgDn ← ↓ → _ _ _ _ AltGr _ _ _ Ins All Ctrl+D Esc _ _ _ Space Tab Enter Bksp Stop'),
 num:sp('_ _ 7 8 9 _ _ _ _ _ _ _ _ 0 4 5 6 _ _ _ _ _ _ _ _ _ 1 2 3 _ _ _ , . ? " _ Space Tab Enter Bksp _'),
-fn:sp('_ F12 F7 F8 F9 PrtSc Vol+ Prev Play Next _ _ _ F11 F4 F5 F6 _ Vol− Win Alt Ctrl Shift _ _ F10 F1 F2 F3 _ Mute BT~1 BT~2 BT~3 USB Forget _ Space Tab Enter Bksp _'),
+fn:sp('Game F12 F7 F8 F9 PrtSc Vol+ Prev Play Next _ _ _ F11 F4 F5 F6 _ Vol− Win Alt Ctrl Shift _ _ F10 F1 F2 F3 _ Mute BT~1 BT~2 BT~3 USB Forget _ Space Tab Enter Bksp _'),
 win:sp('_ Ws~1 Ws~2 Ws~3 Ws~4 Float _ _ _ _ _ _ _ Ws~5 Ws~6 Ws~7 Ws~8 Mono ← ↓ ↑ → _ _ _ _ Flip _ _ _ _ _ _ _ _ _ Move _ _ Enter _ _'),
-game:sp('ESC I Q W E R Y U I O P Å X Shift A S D F H J K L Ö Ä V Ctrl Z B C M N M , . - Shift Alt Space Tab Enter Bksp _'),
-gnum:sp('_ _ 1 2 3 4 _ _ _ _ _ _ _ _ 5 6 7 8 _ _ _ _ _ _ _ _ 9 0 _ _ _ _ _ _ _ _ _ _ Tab _ _ _')};
-const HOLD={base:{0:'Game',13:'Shift',14:'Ctrl',15:'Alt',16:'Win',19:'Win',20:'Alt',21:'Ctrl',22:'Shift',36:'Ctrl',37:'Nav',38:'Fn',39:'Windows',41:'Num'},game:{0:'Exit',38:'1–0'},fn:{35:'1 sec'},nav:{19:'Home',21:'End'}};
+game:sp('ESC I Q W E R Y U I O P Å X Shift A S D F H J K L Ö Ä V Ctrl Z B C M N M , . ? " Alt Space Tab Enter Bksp _'),
+gnum:sp('Exit _ 1 2 3 4 _ _ _ _ _ _ _ _ 5 6 7 8 _ _ _ _ _ _ _ _ 9 0 _ _ _ _ _ _ _ _ _ _ Tab _ _ _')};
+const HOLD={base:{13:'Shift',14:'Ctrl',15:'Alt',16:'Win',19:'Win',20:'Alt',21:'Ctrl',22:'Shift',36:'Ctrl',37:'Nav',38:'Fn',39:'Windows',41:'Num'},game:{38:'1–0'},fn:{35:'1 sec'},nav:{19:'Home',21:'End'}};
 const NAMES=[['base','Typing',null],['nav','Navigation',37],['num','Numbers',41],['fn','F-keys and connections',38],['win','Windows',39],['game','Game',null],['gnum','Game numbers',38]];
 const WORDS={Float:'Floats or un-floats the window',Mono:'Monocle: one window fills the screen',Flip:'Flips the layout sideways'};
 let S,task,step,wait=0;
@@ -146,13 +146,13 @@ devices:{n:'Swap devices',init:()=>{S.entry='ok';S.paired=[true,true,false];S.pr
  end:'Each device keeps its own key: M, comma and full stop.'},
 capitals:{n:'Type a capital',s:[{say:'Hold A. Held down, it works as Shift.',hl:[13],ok:H(13)},{say:'Tap S with the same hand.',hl:[14],ok:e=>K(14)(e)&&e.typed,rel:1}],
  end:'That gives a capital S. For a capital A, hold Ö instead.'},
-game:{n:'Game mode',s:[{say:'Press and hold ESC until the line fills.',hl:[0],ok:e=>e.t==='long'&&e.i===0},{say:'Game mode is on: WASD sits one key to the right. Hold Tab for numbers.',hl:[38],ok:H(38)},{say:'Press the key that was Q to send 1.',hl:[2],ok:K(2),rel:1},{say:'Hold ESC again to leave.',hl:[0],ok:e=>e.t==='long'&&e.i===0}],
- end:'You are back to normal typing. One finger, no right hand needed.'},
+game:{n:'Game mode',s:[{say:'Hold Tab with your left thumb.',hl:[38],ok:H(38)},{say:'Press ESC. Game mode switches on at once.',hl:[0],ok:K(0),rel:1},{say:'WASD now sits one key to the right. Hold Tab again for numbers.',hl:[38],ok:H(38)},{say:'Press the key that was Q to send 1.',hl:[2],ok:K(2),rel:1},{say:'Now press any key on the right half. It types, and game mode is off.',hl:[6,7,8,9,10,18,19,20,21,22,30,31],ok:e=>e.t==='key'&&!S.game}],
+ end:'You are back to normal typing. Tab + ESC also switches it off, with the left hand only.'},
 ctrl:{n:'Ctrl and delete',init:()=>{S.typed='hello wrold'},s:[{say:'Tap the outer left thumb key to delete the last word.',hl:[36],ok:K(36)},{say:'Now press and hold the same key until the line fills. Held down, it is Ctrl.',hl:[36],ok:e=>e.t==='long'&&e.i===36},{say:'Press T with the same hand. That sends Ctrl + T, a new browser tab.',hl:[5],ok:K(5),rel:1}],
  end:'Ctrl works with every key on both hands, so your right hand can stay on the mouse.'},
 windows:{n:'Move windows',s:[{say:'Hold Enter with your right thumb.',hl:[39],ok:H(39)},{say:'Press L to focus the window to the right.',hl:[21],ok:K(21)},{say:'Press W to go to workspace 2.',hl:[2],ok:K(2)},{say:'Also hold the outer left thumb key. Now keys move the window.',hl:[36],ok:H(36)},{say:'Press E to send the window to workspace 3.',hl:[3],ok:K(3),rel:1}],
  end:'Same keys both times: alone they go there, with the thumb key they take the window along.'}};
-const COMBO=[['ESC',2,4],['Undo',14,15],['Redo',15,16],['Save',14,16],['Copy, twice: cut',26,27],['Paste',27,28],['( <',19,20],[') >',20,21],['[ {',31,32],['] }',32,33],['@',2,14],['#',3,15],['$',4,16],['%',5,17],['`',14,26],['\\',15,27],['=',16,28],['~',17,29],['^',6,18],['+',7,19],['*',8,20],['&',9,21],['_',18,30],['-',19,31],['/',20,32],['|',21,33],['Caps word',29,30],['Commands',7,8]];
+const COMBO=[['ESC',2,4],['Undo',14,15],['Redo',15,16],['Save',14,16],['Copy',26,27],['Cut',26,28],['Paste',27,28],['( <',19,20],[') >',20,21],['[ {',31,32],['] }',32,33],['@',2,14],['#',3,15],['$',4,16],['%',5,17],['`',14,26],['\\',15,27],['=',16,28],['~',17,29],['^',6,18],['+',7,19],['*',8,20],['&',9,21],['_',18,30],['-',19,31],['/',20,32],['|',21,33],['Caps word',29,30],['Commands',7,8]];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 // draw once
@@ -168,7 +168,7 @@ $('combos').innerHTML=COMBO.map((c,i)=>`<button data-c="${i}"><b>${esc(c[0])}</b
 const draw=()=>{
  const l=layer(),st=task&&TASKS[task].s[step],hl=S.show.length?S.show:st&&st.hl||[];
  P.forEach((p,i)=>{const g=$('k'+i),own=MAP[l][i],under=l==='gnum'?MAP.game[i]:MAP.base[i],t=own??under??'',h=(HOLD[l]||{})[i]||'';
-  const m=g.querySelector('.m'),n=t.length;m.textContent=t;m.style.fontSize=(n<3?42:n<5?32:n<6?28:25)+'px';m.setAttribute('y',p[1]+(h?47:57));const hh=g.querySelector('.h');hh.textContent=h;hh.style.fontSize=(h.length>5?20:24)+'px';
+  const m=g.querySelector('.m'),n=t.length;m.textContent=t;m.style.fontSize=(n<3?42:n<5?32:n<6?(t[0]==='⌫'?21:28):25)+'px';m.setAttribute('y',p[1]+(h?47:57));const hh=g.querySelector('.h');hh.textContent=h;hh.style.fontSize=(h.length>5?20:24)+'px';
   g.classList.toggle('dim',own==null);g.classList.toggle('hl',hl.includes(i));g.classList.toggle('dn',S.held.has(i));
   g.setAttribute('aria-label',(t||'Unused')+(h?', hold for '+h:''));g.setAttribute('aria-pressed',S.held.has(i))});
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===task));
@@ -184,12 +184,14 @@ const draw=()=>{
 const fire=e=>{const st=TASKS[task].s[step];if(st&&st.ok(e)){step++;if(st.rel){clearTimeout(wait);wait=setTimeout(()=>{S.held.clear();draw()},500)}}draw()};
 const start=k=>{clearTimeout(wait);task=k;step=0;S=fresh();TASKS[k].init?.();draw()};
 
-const tap=i=>{S.show=[];const l=layer();
+const RIGHT=i=>i<36?i%12>5:i>38;
+const tap=i=>{S.show=[];if(S.game&&RIGHT(i)){S.game=false;S.held.clear();if(i===41){S.log='Game mode off.';return fire({t:'key',i})}if(i===39){S.log='Sent Enter. Game mode off.';return fire({t:'key',i})}if(i===22||i===19){S.typed+=MAP.base[i].toLowerCase();S.log='Sent '+MAP.base[i]+'. Game mode off.';return fire({t:'key',i,typed:true})}}const l=layer();
  if(S.held.has(i)){S.held.delete(i);S.log='Let go.';return draw()}
  const isHold=l==='base'?[13,22,37,38,39,41].includes(i):l==='game'?i===38:l==='win'?i===36:false;
  if(isHold){clearTimeout(wait);S.held.add(i);S.log='Holding '+MAP[l][i]+'.';return fire({t:'hold',i})}
  let typed=false;const label=MAP[l][i]??(l==='gnum'?MAP.game[i]:MAP.base[i])??'';
- if(l==='fn'&&i>30&&i<34){S.pref='ble';S.slot=i-31;S.log='Switched to Bluetooth device '+(S.slot+1)+(S.paired[S.slot]?'.':'. It is empty, so the keyboard is waiting to pair.')}
+ if(i===0&&(l==='fn'||l==='gnum')){S.game=l==='fn';S.log=S.game?'Game mode on.':'Game mode off.'}
+ else if(l==='fn'&&i>30&&i<34){S.pref='ble';S.slot=i-31;S.log='Switched to Bluetooth device '+(S.slot+1)+(S.paired[S.slot]?'.':'. It is empty, so the keyboard is waiting to pair.')}
  else if(l==='fn'&&i===34){S.pref='usb';S.log='Switched to the USB cable.'}
  else if(l==='fn'&&i===35)S.log='A tap does nothing, on purpose. Hold it for a full second.';
  else if(l==='win'&&MAP.win[i]&&i!==39){const mv=S.held.has(36);S.log=label.startsWith('Ws')?(mv?'Window sent to workspace ':'Now on workspace ')+label.slice(3)+'.':WORDS[label]?WORDS[label]+'.':(mv?'Window moves ':'Focus moves ')+{'←':'left','→':'right','↑':'up','↓':'down'}[label]+'.'}
@@ -199,8 +201,8 @@ const tap=i=>{S.show=[];const l=layer();
   else if(label.length===1&&!'←→↑↓'.includes(label)){const c=up?({',':';','.':':','?':'!','"':"'"}[label]||label):/[A-ZÅÄÖ]/.test(label)?label.toLowerCase():label;S.typed=(S.typed+c).slice(-40);typed=true}
   S.log=label?'Sent '+(ctrl?'Ctrl + ':'')+(i===36?'Ctrl + Backspace':'')+(up&&typed?'Shift + ':'')+(i===36?'':label)+(ble()?' over Bluetooth.':' over USB.'):'This key does nothing here.'}
  fire({t:'key',i,typed})};
-const longFor=i=>{const l=layer();return i===0&&(l==='base'||l==='game')?600:i===36&&l==='base'&&!S.held.has(36)?400:i===35&&l==='fn'?1000:0};
-const long=i=>{S.show=[];if(i===0){S.game=!S.game;S.held.clear();S.log=S.game?'Game mode on.':'Game mode off.'}else if(i===36){S.held.add(36);S.log='Holding Ctrl.'}else{S.paired[S.slot]=false;S.stuck=false;S.log='Forgot Bluetooth device '+(S.slot+1)+'. Ready to pair again.'}fire({t:'long',i})};
+const longFor=i=>{const l=layer();return i===36&&l==='base'&&!S.held.has(36)?400:i===35&&l==='fn'?1000:0};
+const long=i=>{S.show=[];if(i===36){S.held.add(36);S.log='Holding Ctrl.'}else{S.paired[S.slot]=false;S.stuck=false;S.log='Forgot Bluetooth device '+(S.slot+1)+'. Ready to pair again.'}fire({t:'long',i})};
 let cur=null;
 const down=i=>{if(cur)return;const ms=longFor(i),g=$('k'+i);cur={i,done:false};if(ms){g.style.setProperty('--t',ms+'ms');g.classList.add('ch');const c=cur;c.tm=setTimeout(()=>{c.done=true;g.classList.remove('ch');long(i)},ms)}};
 const up=ok=>{if(!cur)return;const c=cur;cur=null;clearTimeout(c.tm);$('k'+c.i).classList.remove('ch');if(ok&&!c.done)tap(c.i)};

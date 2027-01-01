@@ -24,7 +24,7 @@
  * │      │  Z   │  X  📋  C  📌  V   │  B   │   │  N   │  M  [{  ;, }]  .:  │      │      │
  * ╰──────┴──────┴──────┴──────┴──────┴──────╯   ╰──────┴──────┴──────┴──────┴──────┴──────╯
  *
- * ↶ = undo, ↷ = redo, 💾 = save, 📋 = copy/cut (tap dance), 📌 = paste
+ * ↶ = undo, ↷ = redo, 💾 = save, 📋 = copy, 📌 = paste, X + V = cut
  * (< >) = mod-morph: tap = () | shift = <>
  * [{ }] = mod-morph: tap = [] | shift = {}
  */
@@ -68,8 +68,11 @@
         /* 💾 Save: S + F (home row) */
         ZMK_COMBO(save, &kp LC(S), LM3 LM1, DEF NAV NUM, COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-        /* 📋 Copy/Cut: X + C (bottom row) */
-        ZMK_COMBO(copy, &copy_cut, LB3 LB2, DEF NAV NUM, COMBO_TERM_FAST, COMBO_IDLE_FAST)
+        /* ✂ Cut: X + V (bottom row) */
+        ZMK_COMBO(cut, &kp LC(X), LB3 LB1, DEF NAV NUM, COMBO_TERM_FAST, COMBO_IDLE_FAST)
+
+        /* 📋 Copy: X + C (bottom row) */
+        ZMK_COMBO(copy, &kp LC(C), LB3 LB2, DEF NAV NUM, COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
         /* 📌 Paste: C + V (bottom row) */
         ZMK_COMBO(paste, &kp LC(V), LB2 LB1, DEF NAV NUM, COMBO_TERM_FAST, COMBO_IDLE_FAST)

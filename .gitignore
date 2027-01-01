@@ -6,3 +6,5 @@
 /.west
 /.build
 /firmware
+/indicator/ZenithMode.exe
+/indicator/ZenithMode.muted

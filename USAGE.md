@@ -42,11 +42,34 @@ If pairing fails, or it pairs but doesn't type: remove it in Windows, press Tab 
 over a second, and pair again. The keyboard refuses a device it still remembers, so always
 remove the pairing on both sides. Each half needs its own battery to work without cables.
 
+## See the mode on screen
+
+`indicator/ZenithMode.exe` shows a short message at the top of the screen each time game mode
+switches, and a tray icon with the current mode. Start it by double-clicking; right-click the
+tray icon to turn the sound off or quit. If the file is missing, run `indicator/build.cmd`.
+
+It needs a game in borderless window mode, and firmware that has `GAME_FLAG`.
+
+## Change keys without flashing
+
+ZMK Studio changes what a key does, live. It works over the USB cable only.
+
+1. Plug in the left half and press Tab + `?` to type over USB. Studio gets no answer on Bluetooth.
+2. Open <https://zmk.studio> in Chrome or Edge (or install the app).
+3. Connect, and choose "Zenith".
+4. When it says the keyboard is locked: hold Tab + `B` on the keyboard.
+5. Click a key, pick what it should do, and save. Tab + `M` goes back to Bluetooth.
+
+It can change single keys on every layer. Combos, hold timings and macros still need a new
+firmware. Saved changes stay on the keyboard and win over the keymap in later firmware: use
+"Restore Stock Settings" in Studio to go back to the keymap in this repository.
+
 ## Other keys
 
 | Do this | Result |
 |---|---|
-| Hold ESC (0.35 s) | Game layer on / off |
+| Hold Tab + ESC | Game layer on / off |
+| Game layer: any key on the right half | Types it and leaves the game layer |
 | Game layer: hold Tab + QWER / ASDF / ZB | 1-4 / 5-8 / 9 0 |
 | Hold A or Ö + any letter, either hand | Capital letter |
 | Tap the outer left thumb key | Delete the last word |
